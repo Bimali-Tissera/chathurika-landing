@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chathurika Jayani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,200;0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Albert Sans', sans-serif;
+      font-weight: 300;
+      color: #1a1a1a;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2vw 3vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+      margin-left: 2.5rem;
+      transition: opacity 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+    /* ── Mobile nav toggle ── */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #1a1a1a;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── Sections ── */
+    .content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3vw;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      min-height: 90vh;
+      padding: 6rem 0;
+    }
+
+    .section:first-child {
+      padding-top: 10rem;
+    }
+
+    .section.reverse .image-block {
+      order: -1;
+    }
+
+    /* ── Image ── */
+    .image-block {
+      overflow: hidden;
+    }
+
+    .image-block a {
+      display: block;
+      overflow: hidden;
+    }
+
+    .image-block img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .image-block a:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.95);
+    }
+
+    /* ── Text ── */
+    .text-block {
+      padding: 6%;
+    }
+
+    .text-block h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-block .subtitle {
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 1.5rem;
+    }
+
+    .text-block p {
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+      color: #444;
+      margin-bottom: 2rem;
+    }
+
+    .cta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #1a1a1a;
+      border-bottom: 1.5px solid #1a1a1a;
+      padding-bottom: 4px;
+      transition: opacity 0.3s;
+    }
+
+    .cta:hover {
+      opacity: 0.5;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 4rem 3vw 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: #999;
+    }
+
+    footer a {
+      color: #999;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #1a1a1a;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header {
+        padding: 5vw 5vw;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(16px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.4s ease;
+        z-index: 99;
+      }
+
+      nav.open {
+        transform: translateX(0);
+      }
+
+      nav a {
+        margin-left: 0;
+        font-size: 1rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        z-index: 101;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 4rem 0;
+        gap: 1.5rem;
+      }
+
+      .section:first-child {
+        padding-top: 7rem;
+      }
+
+      .section.reverse .image-block {
+        order: 0;
+      }
+
+      .text-block {
+        padding: 2% 0;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="logo">Chathurika Jayani</a>
+    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <a href="https://bimali-tissera.github.io/chathurika-portfolio/">Portfolio</a>
+      <a href="https://bimali-tissera.github.io/anavatapta/Anawathaptha/">Anavatapta</a>
+    </nav>
+  </header>
+
+  <div class="content">
+
+    <!-- Section 1: Artist Portfolio — text left, image right -->
+    <section class="section">
+      <div class="text-block">
+        <div class="subtitle">Artist Portfolio</div>
+        <h2>Chathurika Jayani</h2>
+        <p>A visual artist exploring themes of urbanization, industrialization, and human resilience through a distinctly female perspective. Working in mixed media with corrugated board, handmade paper, woolen threads, needles, and gas torches.</p>
+        <a href="https://bimali-tissera.github.io/chathurika-portfolio/" class="cta">View Portfolio</a>
+      </div>
+      <div class="image-block">
+        <a href="https://bimali-tissera.github.io/chathurika-portfolio/">
+          <img src="assets/images/portfolio-thumb.jpeg" alt="Chathurika Jayani — Artist Portfolio">
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Anavatapta — image left, text right -->
+    <section class="section reverse">
+      <div class="text-block">
+        <div class="subtitle">Exhibition</div>
+        <h2>Anavatapta</h2>
+        <p>A cool blue haven — an imagined realm of serenity. Exploring paradise, spiritual tranquility, and balance beyond worldly affliction through mixed-media paintings and sculptural works.</p>
+        <a href="https://bimali-tissera.github.io/anavatapta/Anawathaptha/" class="cta">View Exhibition</a>
+      </div>
+      <div class="image-block">
+        <a href="https://bimali-tissera.github.io/anavatapta/Anawathaptha/">
+          <img src="assets/images/anavatapta-thumb.jpeg" alt="Anavatapta — Exhibition by Chathurika Jayani">
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <span>&copy; 2024 Chathurika Jayani</span>
+    <div>
+      <a href="https://bimali-tissera.github.io/chathurika-portfolio/">Portfolio</a>
+      &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+      <a href="https://bimali-tissera.github.io/anavatapta/Anawathaptha/">Anavatapta</a>
+    </div>
+  </footer>
+
+</body>
+</html>
